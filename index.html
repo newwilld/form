@@ -4,6 +4,31 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Briefing de Marca - Formulário Profissional</title>
+    <!-- Pixel WA: Purchase somente após conferência do pagamento InfinitePay -->
+    <script>
+      !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+      fbq('init', '197975412807039');
+      (function () {
+        const params = new URLSearchParams(location.search);
+        const order = params.get('order_nsu');
+        const transaction = params.get('transaction_nsu');
+        const slug = params.get('slug');
+        if (!order || !transaction || !slug) return;
+        const key = 'wa-purchase-' + transaction;
+        if (localStorage.getItem(key)) return;
+        window.waPaymentVerified = function (payment) {
+          if (!payment || payment.paid !== true || !Number.isFinite(Number(payment.value)) || Number(payment.value) <= 0) return;
+          if (localStorage.getItem(key)) return;
+          fbq('track', 'Purchase', {currency:'BRL', value:Number(payment.value), content_name:payment.content_name}, {eventID:payment.event_id});
+          localStorage.setItem(key, 'sent');
+        };
+        const query = new URLSearchParams({action:'verify',order_nsu:order,transaction_nsu:transaction,slug:slug});
+        const request = document.createElement('script');
+        request.src = 'https://script.google.com/macros/s/AKfycbzeN6GWJ-foZplhbqhAFCHI6wHECGfnaMK1v6kRKyWiYPHxXvsZEAVvECXjfpHbAmq-pg/exec?' + query;
+        document.head.appendChild(request);
+      })();
+    </script>
+
 
     <script>
         document.documentElement.classList.add('dark');
