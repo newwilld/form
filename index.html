@@ -107,6 +107,11 @@
         .dark .upload-area:hover, .dark .upload-area.dragover { border-color: #60a5fa; background: rgba(39,39,42,0.6); }
         .upload-area.dragover { transform: scale(1.02); }
 
+        /* Opções de tocar (paleta de cores, chips e botões de tom): só marca a escolhida */
+        .opcao-tocar[aria-pressed="true"] { border-color: #2563eb !important; box-shadow: 0 0 0 2px rgba(37, 99, 235, .35); background-color: rgba(239, 246, 255, .7) !important; }
+        .dark .opcao-tocar[aria-pressed="true"] { border-color: #60a5fa !important; box-shadow: 0 0 0 2px rgba(96, 165, 250, .35); background-color: rgba(30, 58, 138, .35) !important; }
+        .cor-amostra { width: 22px; height: 22px; border-radius: 6px; border: 1px solid rgba(0, 0, 0, .12); flex: none; }
+
         .admin-image-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); gap: 10px; margin-top: 10px; }
         .admin-image-item { aspect-ratio: 1; border-radius: 8px; overflow: hidden; cursor: pointer; border: 2px solid #e5e7eb; transition: all 0.2s; }
         .dark .admin-image-item { border-color: #3f3f46; }
@@ -201,7 +206,7 @@
     <div id="initial-loader" class="min-h-screen flex items-center justify-center">
         <div class="flex flex-col items-center space-y-4">
             <div class="loader dark:loader-dark" style="width: 40px; height: 40px;"></div>
-            <p class="text-gray-500 dark:text-gray-400 text-sm animate-pulse">Sincronizando com o servidor...</p>
+            <p class="text-gray-500 dark:text-gray-400 text-sm animate-pulse">Carregando formulário...</p>
         </div>
     </div>
 
@@ -215,17 +220,40 @@
                 </p>
             </div>
 
+                        <div id="step-progress" class="flex items-start justify-between mb-8 px-1">
+                <div class="step-item flex flex-col items-center flex-1" data-step-item="1">
+                    <div class="step-circle w-9 h-9 rounded-full flex items-center justify-center text-sm font-bold transition-all bg-blue-600 text-white shadow">1</div>
+                    <span class="text-[11px] sm:text-xs font-medium text-gray-700 dark:text-gray-300 mt-2 text-center leading-tight">Contato</span>
+                </div>
+                <div class="step-item flex flex-col items-center flex-1" data-step-item="2">
+                    <div class="step-circle w-9 h-9 rounded-full flex items-center justify-center text-sm font-bold transition-all bg-gray-200 dark:bg-zinc-700 text-gray-500 dark:text-gray-400">2</div>
+                    <span class="text-[11px] sm:text-xs font-medium text-gray-700 dark:text-gray-300 mt-2 text-center leading-tight">A marca</span>
+                </div>
+                <div class="step-item flex flex-col items-center flex-1" data-step-item="3">
+                    <div class="step-circle w-9 h-9 rounded-full flex items-center justify-center text-sm font-bold transition-all bg-gray-200 dark:bg-zinc-700 text-gray-500 dark:text-gray-400">3</div>
+                    <span class="text-[11px] sm:text-xs font-medium text-gray-700 dark:text-gray-300 mt-2 text-center leading-tight">Estilo visual</span>
+                </div>
+                <div class="step-item flex flex-col items-center flex-1" data-step-item="4">
+                    <div class="step-circle w-9 h-9 rounded-full flex items-center justify-center text-sm font-bold transition-all bg-gray-200 dark:bg-zinc-700 text-gray-500 dark:text-gray-400">4</div>
+                    <span class="text-[11px] sm:text-xs font-medium text-gray-700 dark:text-gray-300 mt-2 text-center leading-tight">O projeto</span>
+                </div>
+                <div class="step-item flex flex-col items-center flex-1" data-step-item="5">
+                    <div class="step-circle w-9 h-9 rounded-full flex items-center justify-center text-sm font-bold transition-all bg-gray-200 dark:bg-zinc-700 text-gray-500 dark:text-gray-400">5</div>
+                    <span class="text-[11px] sm:text-xs font-medium text-gray-700 dark:text-gray-300 mt-2 text-center leading-tight">Revisão</span>
+                </div>
+            </div>
             <form id="briefing-form" class="space-y-6">
+                <div class="form-step" data-step="1">
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
                     <div>
-                        <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">Seu Nome</label>
+                        <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">Seu Nome <span class="text-red-500">*</span></label>
                         <div class="relative">
                             <i class="fa-solid fa-user absolute left-3 top-3.5 text-gray-400 text-sm"></i>
                             <input type="text" id="nomeCliente" required class="pl-10 w-full rounded-xl border border-white/50 bg-white/50 dark:border-zinc-700/50 dark:bg-zinc-800/50 dark:text-white px-4 py-3 outline-none transition-all shadow-sm focus:bg-white dark:focus:bg-zinc-800" placeholder="Seu nome completo">
                         </div>
                     </div>
                     <div>
-                        <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">Nome da Marca</label>
+                        <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">Nome da Marca <span class="text-red-500">*</span></label>
                         <div class="relative">
                             <i class="fa-solid fa-briefcase absolute left-3 top-3.5 text-gray-400 text-sm"></i>
                             <input type="text" id="nomeMarca" required class="pl-10 w-full rounded-xl border border-white/50 bg-white/50 dark:border-zinc-700/50 dark:bg-zinc-800/50 dark:text-white px-4 py-3 outline-none transition-all shadow-sm focus:bg-white dark:focus:bg-zinc-800" placeholder="Ex: Studio Alpha">
@@ -233,22 +261,103 @@
                     </div>
                 </div>
 
-                <div>
-                    <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">Email para Receber Arquivos</label>
-                    <div class="relative">
-                        <i class="fa-solid fa-envelope absolute left-3 top-3.5 text-gray-400 text-sm"></i>
-                        <input type="email" id="email" required class="pl-10 w-full rounded-xl border border-white/50 bg-white/50 dark:border-zinc-700/50 dark:bg-zinc-800/50 dark:text-white px-4 py-3 outline-none transition-all shadow-sm focus:bg-white dark:focus:bg-zinc-800" placeholder="seuemail@exemplo.com">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">E-mail para receber os arquivos <span class="text-red-500">*</span></label>
+                        <div class="relative">
+                            <i class="fa-solid fa-envelope absolute left-3 top-3.5 text-gray-400 text-sm"></i>
+                            <input type="email" id="email" required class="pl-10 w-full rounded-xl border border-white/50 bg-white/50 dark:border-zinc-700/50 dark:bg-zinc-800/50 dark:text-white px-4 py-3 outline-none transition-all shadow-sm focus:bg-white dark:focus:bg-zinc-800" placeholder="seuemail@exemplo.com">
+                        </div>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">WhatsApp <span class="text-gray-400 font-normal">(Opcional)</span></label>
+                        <div class="relative">
+                            <i class="fa-brands fa-whatsapp absolute left-3 top-3.5 text-gray-400 text-sm"></i>
+                            <input type="tel" id="whatsapp" inputmode="tel" autocomplete="tel" maxlength="15" class="pl-10 w-full rounded-xl border border-white/50 bg-white/50 dark:border-zinc-700/50 dark:bg-zinc-800/50 dark:text-white px-4 py-3 outline-none transition-all shadow-sm focus:bg-white dark:focus:bg-zinc-800" placeholder="(11) 99999-9999">
+                        </div>
                     </div>
                 </div>
 
+                <div class="flex justify-end pt-2">
+                    <button type="button" onclick="nextStep()" class="flex-1 sm:flex-none bg-blue-600 hover:bg-blue-700 text-white px-8 py-3.5 rounded-xl font-semibold transition-all shadow-lg">Continuar <i class="fa-solid fa-arrow-right ml-2"></i></button>
+                </div>
+                </div>
+                <div class="form-step hidden" data-step="2">
                 <div>
-                    <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">Segmento / Área de Atuação</label>
+                    <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">Segmento / Área de Atuação <span class="text-red-500">*</span></label>
                     <input type="text" id="nicho" required class="w-full rounded-xl border border-white/50 bg-white/50 dark:border-zinc-700/50 dark:bg-zinc-800/50 dark:text-white px-4 py-3 outline-none transition-all shadow-sm focus:bg-white dark:focus:bg-zinc-800" placeholder="Ex: Moda, Gastronomia, Tecnologia...">
                 </div>
 
                 <div>
-                    <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">Cores de Preferência</label>
+                    <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">Descrição do negócio <span class="text-gray-400 font-normal">(Opcional)</span></label>
+                    <textarea id="descricaoNegocio" rows="3" class="w-full rounded-xl border border-white/50 bg-white/50 dark:border-zinc-700/50 dark:bg-zinc-800/50 dark:text-white px-4 py-3 outline-none transition-all shadow-sm focus:bg-white dark:focus:bg-zinc-800" placeholder="O que a sua empresa faz? Ex: Loja de roupas femininas com venda online e física..."></textarea>
+                </div>
+
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">Público-alvo <span class="text-gray-400 font-normal">(Opcional)</span></label>
+                    <input type="text" id="publicoAlvo" class="w-full rounded-xl border border-white/50 bg-white/50 dark:border-zinc-700/50 dark:bg-zinc-800/50 dark:text-white px-4 py-3 outline-none transition-all shadow-sm focus:bg-white dark:focus:bg-zinc-800" placeholder="Quem compra de você? Ex: Mulheres de 25 a 45 anos...">
+                    <div class="flex flex-wrap gap-2 mt-3" id="chips-publico">
+                        <button type="button" class="opcao-tocar chip-opcao px-3 py-1.5 rounded-full text-sm cursor-pointer transition-all bg-white/40 hover:bg-white/70 dark:bg-zinc-800/40 dark:hover:bg-zinc-800/80 border border-white/50 dark:border-zinc-700/50 shadow-sm text-gray-700 dark:text-gray-200" data-valor="Jovens" aria-pressed="false">Jovens</button>
+                        <button type="button" class="opcao-tocar chip-opcao px-3 py-1.5 rounded-full text-sm cursor-pointer transition-all bg-white/40 hover:bg-white/70 dark:bg-zinc-800/40 dark:hover:bg-zinc-800/80 border border-white/50 dark:border-zinc-700/50 shadow-sm text-gray-700 dark:text-gray-200" data-valor="Adultos" aria-pressed="false">Adultos</button>
+                        <button type="button" class="opcao-tocar chip-opcao px-3 py-1.5 rounded-full text-sm cursor-pointer transition-all bg-white/40 hover:bg-white/70 dark:bg-zinc-800/40 dark:hover:bg-zinc-800/80 border border-white/50 dark:border-zinc-700/50 shadow-sm text-gray-700 dark:text-gray-200" data-valor="Famílias" aria-pressed="false">Famílias</button>
+                        <button type="button" class="opcao-tocar chip-opcao px-3 py-1.5 rounded-full text-sm cursor-pointer transition-all bg-white/40 hover:bg-white/70 dark:bg-zinc-800/40 dark:hover:bg-zinc-800/80 border border-white/50 dark:border-zinc-700/50 shadow-sm text-gray-700 dark:text-gray-200" data-valor="Empresas" aria-pressed="false">Empresas</button>
+                        <button type="button" class="opcao-tocar chip-opcao px-3 py-1.5 rounded-full text-sm cursor-pointer transition-all bg-white/40 hover:bg-white/70 dark:bg-zinc-800/40 dark:hover:bg-zinc-800/80 border border-white/50 dark:border-zinc-700/50 shadow-sm text-gray-700 dark:text-gray-200" data-valor="Mulheres" aria-pressed="false">Mulheres</button>
+                        <button type="button" class="opcao-tocar chip-opcao px-3 py-1.5 rounded-full text-sm cursor-pointer transition-all bg-white/40 hover:bg-white/70 dark:bg-zinc-800/40 dark:hover:bg-zinc-800/80 border border-white/50 dark:border-zinc-700/50 shadow-sm text-gray-700 dark:text-gray-200" data-valor="Homens" aria-pressed="false">Homens</button>
+                        <button type="button" class="opcao-tocar chip-opcao px-3 py-1.5 rounded-full text-sm cursor-pointer transition-all bg-white/40 hover:bg-white/70 dark:bg-zinc-800/40 dark:hover:bg-zinc-800/80 border border-white/50 dark:border-zinc-700/50 shadow-sm text-gray-700 dark:text-gray-200" data-valor="Todos os públicos" aria-pressed="false">Todos os públicos</button>
+                    </div>
+                    <input type="text" id="publicoOutro" class="mt-3 w-full rounded-xl border border-white/50 bg-white/50 dark:border-zinc-700/50 dark:bg-zinc-800/50 dark:text-white px-4 py-3 outline-none transition-all shadow-sm focus:bg-white dark:focus:bg-zinc-800" placeholder="Outro público: digite aqui...">
+                </div>
+
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">Valores e personalidade da marca <span class="text-gray-400 font-normal">(Opcional)</span></label>
+                    <input type="text" id="valoresMarca" class="w-full rounded-xl border border-white/50 bg-white/50 dark:border-zinc-700/50 dark:bg-zinc-800/50 dark:text-white px-4 py-3 outline-none transition-all shadow-sm focus:bg-white dark:focus:bg-zinc-800" placeholder="Ex: Confiança, sofisticação, proximidade...">
+                    <div class="flex flex-wrap gap-2 mt-3" id="chips-valores">
+                        <button type="button" class="opcao-tocar chip-opcao px-3 py-1.5 rounded-full text-sm cursor-pointer transition-all bg-white/40 hover:bg-white/70 dark:bg-zinc-800/40 dark:hover:bg-zinc-800/80 border border-white/50 dark:border-zinc-700/50 shadow-sm text-gray-700 dark:text-gray-200" data-valor="Profissional" aria-pressed="false">Profissional</button>
+                        <button type="button" class="opcao-tocar chip-opcao px-3 py-1.5 rounded-full text-sm cursor-pointer transition-all bg-white/40 hover:bg-white/70 dark:bg-zinc-800/40 dark:hover:bg-zinc-800/80 border border-white/50 dark:border-zinc-700/50 shadow-sm text-gray-700 dark:text-gray-200" data-valor="Moderna" aria-pressed="false">Moderna</button>
+                        <button type="button" class="opcao-tocar chip-opcao px-3 py-1.5 rounded-full text-sm cursor-pointer transition-all bg-white/40 hover:bg-white/70 dark:bg-zinc-800/40 dark:hover:bg-zinc-800/80 border border-white/50 dark:border-zinc-700/50 shadow-sm text-gray-700 dark:text-gray-200" data-valor="Elegante" aria-pressed="false">Elegante</button>
+                        <button type="button" class="opcao-tocar chip-opcao px-3 py-1.5 rounded-full text-sm cursor-pointer transition-all bg-white/40 hover:bg-white/70 dark:bg-zinc-800/40 dark:hover:bg-zinc-800/80 border border-white/50 dark:border-zinc-700/50 shadow-sm text-gray-700 dark:text-gray-200" data-valor="Confiável" aria-pressed="false">Confiável</button>
+                        <button type="button" class="opcao-tocar chip-opcao px-3 py-1.5 rounded-full text-sm cursor-pointer transition-all bg-white/40 hover:bg-white/70 dark:bg-zinc-800/40 dark:hover:bg-zinc-800/80 border border-white/50 dark:border-zinc-700/50 shadow-sm text-gray-700 dark:text-gray-200" data-valor="Criativa" aria-pressed="false">Criativa</button>
+                        <button type="button" class="opcao-tocar chip-opcao px-3 py-1.5 rounded-full text-sm cursor-pointer transition-all bg-white/40 hover:bg-white/70 dark:bg-zinc-800/40 dark:hover:bg-zinc-800/80 border border-white/50 dark:border-zinc-700/50 shadow-sm text-gray-700 dark:text-gray-200" data-valor="Ousada" aria-pressed="false">Ousada</button>
+                        <button type="button" class="opcao-tocar chip-opcao px-3 py-1.5 rounded-full text-sm cursor-pointer transition-all bg-white/40 hover:bg-white/70 dark:bg-zinc-800/40 dark:hover:bg-zinc-800/80 border border-white/50 dark:border-zinc-700/50 shadow-sm text-gray-700 dark:text-gray-200" data-valor="Sofisticada" aria-pressed="false">Sofisticada</button>
+                        <button type="button" class="opcao-tocar chip-opcao px-3 py-1.5 rounded-full text-sm cursor-pointer transition-all bg-white/40 hover:bg-white/70 dark:bg-zinc-800/40 dark:hover:bg-zinc-800/80 border border-white/50 dark:border-zinc-700/50 shadow-sm text-gray-700 dark:text-gray-200" data-valor="Acessível" aria-pressed="false">Acessível</button>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">Slogan <span class="text-gray-400 font-normal">(Opcional)</span></label>
+                        <input type="text" id="slogan" class="w-full rounded-xl border border-white/50 bg-white/50 dark:border-zinc-700/50 dark:bg-zinc-800/50 dark:text-white px-4 py-3 outline-none transition-all shadow-sm focus:bg-white dark:focus:bg-zinc-800" placeholder="Ex: Sua marca, nossa missão">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">Site e redes sociais atuais <span class="text-gray-400 font-normal">(Opcional)</span></label>
+                        <input type="text" id="siteRedes" class="w-full rounded-xl border border-white/50 bg-white/50 dark:border-zinc-700/50 dark:bg-zinc-800/50 dark:text-white px-4 py-3 outline-none transition-all shadow-sm focus:bg-white dark:focus:bg-zinc-800" placeholder="Ex: @minhamarca, www.minhamarca.com.br">
+                    </div>
+                </div>
+
+                <div class="flex gap-3 pt-2">
+                    <button type="button" onclick="prevStep()" class="px-6 py-3.5 rounded-xl font-semibold transition-all border border-gray-300 dark:border-zinc-600 text-gray-700 dark:text-gray-200 bg-white/60 dark:bg-zinc-800/60 hover:bg-white dark:hover:bg-zinc-800"><i class="fa-solid fa-arrow-left mr-2"></i>Voltar</button>
+                    <button type="button" onclick="nextStep()" class="flex-1 bg-blue-600 hover:bg-blue-700 text-white px-8 py-3.5 rounded-xl font-semibold transition-all shadow-lg">Continuar <i class="fa-solid fa-arrow-right ml-2"></i></button>
+                </div>
+                </div>
+                <div class="form-step hidden" data-step="3">
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">Cores de Preferência <span class="text-red-500">*</span></label>
                     <input type="text" id="cores" required class="w-full rounded-xl border border-white/50 bg-white/50 dark:border-zinc-700/50 dark:bg-zinc-800/50 dark:text-white px-4 py-3 outline-none transition-all shadow-sm focus:bg-white dark:focus:bg-zinc-800" placeholder="Ex: Azul e Branco, Vermelho e Branco...">
+                    <label class="flex items-center mt-3 cursor-pointer">
+                        <input type="checkbox" id="cores-nao-sei" class="w-4 h-4 text-blue-600 rounded">
+                        <span class="ml-2 text-sm text-gray-600 dark:text-gray-300">Ainda não sei, deixo com o designer</span>
+                    </label>
+                    <p class="text-xs text-gray-500 dark:text-gray-400 mt-4 mb-2">Ou toque em uma combinação pronta:</p>
+                    <div class="grid grid-cols-2 sm:grid-cols-4 gap-3" id="paleta-cores">
+                        <button type="button" class="opcao-tocar cor-combo flex items-center gap-2 p-3 rounded-xl cursor-pointer transition-all bg-white/40 hover:bg-white/70 dark:bg-zinc-800/40 dark:hover:bg-zinc-800/80 border border-white/50 dark:border-zinc-700/50 shadow-sm" data-cor="Azul e Branco" aria-pressed="false"><span class="cor-amostra" style="background:#2563eb"></span><span class="cor-amostra" style="background:#ffffff"></span><span class="text-xs sm:text-sm text-gray-700 dark:text-gray-200 text-left">Azul e Branco</span></button>
+                        <button type="button" class="opcao-tocar cor-combo flex items-center gap-2 p-3 rounded-xl cursor-pointer transition-all bg-white/40 hover:bg-white/70 dark:bg-zinc-800/40 dark:hover:bg-zinc-800/80 border border-white/50 dark:border-zinc-700/50 shadow-sm" data-cor="Vermelho e Branco" aria-pressed="false"><span class="cor-amostra" style="background:#dc2626"></span><span class="cor-amostra" style="background:#ffffff"></span><span class="text-xs sm:text-sm text-gray-700 dark:text-gray-200 text-left">Vermelho e Branco</span></button>
+                        <button type="button" class="opcao-tocar cor-combo flex items-center gap-2 p-3 rounded-xl cursor-pointer transition-all bg-white/40 hover:bg-white/70 dark:bg-zinc-800/40 dark:hover:bg-zinc-800/80 border border-white/50 dark:border-zinc-700/50 shadow-sm" data-cor="Preto e Dourado" aria-pressed="false"><span class="cor-amostra" style="background:#111111"></span><span class="cor-amostra" style="background:#d4af37"></span><span class="text-xs sm:text-sm text-gray-700 dark:text-gray-200 text-left">Preto e Dourado</span></button>
+                        <button type="button" class="opcao-tocar cor-combo flex items-center gap-2 p-3 rounded-xl cursor-pointer transition-all bg-white/40 hover:bg-white/70 dark:bg-zinc-800/40 dark:hover:bg-zinc-800/80 border border-white/50 dark:border-zinc-700/50 shadow-sm" data-cor="Preto e Branco" aria-pressed="false"><span class="cor-amostra" style="background:#111111"></span><span class="cor-amostra" style="background:#ffffff"></span><span class="text-xs sm:text-sm text-gray-700 dark:text-gray-200 text-left">Preto e Branco</span></button>
+                        <button type="button" class="opcao-tocar cor-combo flex items-center gap-2 p-3 rounded-xl cursor-pointer transition-all bg-white/40 hover:bg-white/70 dark:bg-zinc-800/40 dark:hover:bg-zinc-800/80 border border-white/50 dark:border-zinc-700/50 shadow-sm" data-cor="Verde e Branco" aria-pressed="false"><span class="cor-amostra" style="background:#16a34a"></span><span class="cor-amostra" style="background:#ffffff"></span><span class="text-xs sm:text-sm text-gray-700 dark:text-gray-200 text-left">Verde e Branco</span></button>
+                        <button type="button" class="opcao-tocar cor-combo flex items-center gap-2 p-3 rounded-xl cursor-pointer transition-all bg-white/40 hover:bg-white/70 dark:bg-zinc-800/40 dark:hover:bg-zinc-800/80 border border-white/50 dark:border-zinc-700/50 shadow-sm" data-cor="Roxo e Branco" aria-pressed="false"><span class="cor-amostra" style="background:#7c3aed"></span><span class="cor-amostra" style="background:#ffffff"></span><span class="text-xs sm:text-sm text-gray-700 dark:text-gray-200 text-left">Roxo e Branco</span></button>
+                        <button type="button" class="opcao-tocar cor-combo flex items-center gap-2 p-3 rounded-xl cursor-pointer transition-all bg-white/40 hover:bg-white/70 dark:bg-zinc-800/40 dark:hover:bg-zinc-800/80 border border-white/50 dark:border-zinc-700/50 shadow-sm" data-cor="Laranja e Preto" aria-pressed="false"><span class="cor-amostra" style="background:#ea580c"></span><span class="cor-amostra" style="background:#111111"></span><span class="text-xs sm:text-sm text-gray-700 dark:text-gray-200 text-left">Laranja e Preto</span></button>
+                        <button type="button" class="opcao-tocar cor-combo flex items-center gap-2 p-3 rounded-xl cursor-pointer transition-all bg-white/40 hover:bg-white/70 dark:bg-zinc-800/40 dark:hover:bg-zinc-800/80 border border-white/50 dark:border-zinc-700/50 shadow-sm" data-cor="Rosa e Branco" aria-pressed="false"><span class="cor-amostra" style="background:#db2777"></span><span class="cor-amostra" style="background:#ffffff"></span><span class="text-xs sm:text-sm text-gray-700 dark:text-gray-200 text-left">Rosa e Branco</span></button>
+                    </div>
                 </div>
 
                 <div>
@@ -277,6 +386,80 @@
                             </label>
                             <input type="text" id="outro-texto" class="hidden mt-2 ml-7 border-b border-gray-400 dark:border-zinc-600 outline-none text-sm py-1 bg-transparent dark:text-white" placeholder="Descreva aqui...">
                         </div>
+                        <label class="flex items-center p-3 rounded-xl cursor-pointer transition-colors bg-white/40 hover:bg-white/70 dark:bg-zinc-800/40 dark:hover:bg-zinc-800/80 border border-white/50 dark:border-zinc-700/50 shadow-sm">
+                            <input type="checkbox" name="objetos" value="Escolha do designer" class="w-4 h-4 text-blue-600 rounded">
+                            <span class="ml-3 text-sm text-gray-700 dark:text-gray-200">Escolha do designer</span>
+                        </label>
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">Tom e estilo desejado <span class="text-gray-400 font-normal">(Opcional)</span></label>
+                    <select id="tomEstilo" class="hidden" aria-hidden="true" tabindex="-1">
+                        <option value="">Selecione (opcional)</option>
+                        <option value="Moderno">Moderno</option>
+                        <option value="Clássico">Clássico</option>
+                        <option value="Minimalista">Minimalista</option>
+                        <option value="Ousado">Ousado</option>
+                        <option value="Elegante">Elegante</option>
+                        <option value="Divertido">Divertido</option>
+                    </select>
+                    <div class="flex flex-wrap gap-2" id="botoes-tom">
+                        <button type="button" class="opcao-tocar tom-opcao px-4 py-2.5 rounded-xl text-sm font-medium cursor-pointer transition-all bg-white/40 hover:bg-white/70 dark:bg-zinc-800/40 dark:hover:bg-zinc-800/80 border border-white/50 dark:border-zinc-700/50 shadow-sm text-gray-700 dark:text-gray-200" data-tom="Moderno" aria-pressed="false">Moderno</button>
+                        <button type="button" class="opcao-tocar tom-opcao px-4 py-2.5 rounded-xl text-sm font-medium cursor-pointer transition-all bg-white/40 hover:bg-white/70 dark:bg-zinc-800/40 dark:hover:bg-zinc-800/80 border border-white/50 dark:border-zinc-700/50 shadow-sm text-gray-700 dark:text-gray-200" data-tom="Clássico" aria-pressed="false">Clássico</button>
+                        <button type="button" class="opcao-tocar tom-opcao px-4 py-2.5 rounded-xl text-sm font-medium cursor-pointer transition-all bg-white/40 hover:bg-white/70 dark:bg-zinc-800/40 dark:hover:bg-zinc-800/80 border border-white/50 dark:border-zinc-700/50 shadow-sm text-gray-700 dark:text-gray-200" data-tom="Minimalista" aria-pressed="false">Minimalista</button>
+                        <button type="button" class="opcao-tocar tom-opcao px-4 py-2.5 rounded-xl text-sm font-medium cursor-pointer transition-all bg-white/40 hover:bg-white/70 dark:bg-zinc-800/40 dark:hover:bg-zinc-800/80 border border-white/50 dark:border-zinc-700/50 shadow-sm text-gray-700 dark:text-gray-200" data-tom="Ousado" aria-pressed="false">Ousado</button>
+                        <button type="button" class="opcao-tocar tom-opcao px-4 py-2.5 rounded-xl text-sm font-medium cursor-pointer transition-all bg-white/40 hover:bg-white/70 dark:bg-zinc-800/40 dark:hover:bg-zinc-800/80 border border-white/50 dark:border-zinc-700/50 shadow-sm text-gray-700 dark:text-gray-200" data-tom="Elegante" aria-pressed="false">Elegante</button>
+                        <button type="button" class="opcao-tocar tom-opcao px-4 py-2.5 rounded-xl text-sm font-medium cursor-pointer transition-all bg-white/40 hover:bg-white/70 dark:bg-zinc-800/40 dark:hover:bg-zinc-800/80 border border-white/50 dark:border-zinc-700/50 shadow-sm text-gray-700 dark:text-gray-200" data-tom="Divertido" aria-pressed="false">Divertido</button>
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">O que você NÃO quer no logo <span class="text-gray-400 font-normal">(Opcional)</span></label>
+                    <textarea id="evitar" rows="2" class="w-full rounded-xl border border-white/50 bg-white/50 dark:border-zinc-700/50 dark:bg-zinc-800/50 dark:text-white px-4 py-3 outline-none transition-all shadow-sm focus:bg-white dark:focus:bg-zinc-800" placeholder="Ex: Não quero cor rosa, nem fontes muito finas..."></textarea>
+                </div>
+
+                <div class="flex gap-3 pt-2">
+                    <button type="button" onclick="prevStep()" class="px-6 py-3.5 rounded-xl font-semibold transition-all border border-gray-300 dark:border-zinc-600 text-gray-700 dark:text-gray-200 bg-white/60 dark:bg-zinc-800/60 hover:bg-white dark:hover:bg-zinc-800"><i class="fa-solid fa-arrow-left mr-2"></i>Voltar</button>
+                    <button type="button" onclick="nextStep()" class="flex-1 bg-blue-600 hover:bg-blue-700 text-white px-8 py-3.5 rounded-xl font-semibold transition-all shadow-lg">Continuar <i class="fa-solid fa-arrow-right ml-2"></i></button>
+                </div>
+                </div>
+                <div class="form-step hidden" data-step="4">
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-3">Onde o logo vai ser usado <span class="text-gray-400 font-normal">(Opcional)</span></label>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        <label class="flex items-center p-3 rounded-xl cursor-pointer transition-colors bg-white/40 hover:bg-white/70 dark:bg-zinc-800/40 dark:hover:bg-zinc-800/80 border border-white/50 dark:border-zinc-700/50 shadow-sm">
+                            <input type="checkbox" name="usos" value="Fachada" class="w-4 h-4 text-blue-600 rounded">
+                            <span class="ml-3 text-sm text-gray-700 dark:text-gray-200">Fachada</span>
+                        </label>
+                        <label class="flex items-center p-3 rounded-xl cursor-pointer transition-colors bg-white/40 hover:bg-white/70 dark:bg-zinc-800/40 dark:hover:bg-zinc-800/80 border border-white/50 dark:border-zinc-700/50 shadow-sm">
+                            <input type="checkbox" name="usos" value="Cartão de visita" class="w-4 h-4 text-blue-600 rounded">
+                            <span class="ml-3 text-sm text-gray-700 dark:text-gray-200">Cartão de visita</span>
+                        </label>
+                        <label class="flex items-center p-3 rounded-xl cursor-pointer transition-colors bg-white/40 hover:bg-white/70 dark:bg-zinc-800/40 dark:hover:bg-zinc-800/80 border border-white/50 dark:border-zinc-700/50 shadow-sm">
+                            <input type="checkbox" name="usos" value="Redes sociais" class="w-4 h-4 text-blue-600 rounded">
+                            <span class="ml-3 text-sm text-gray-700 dark:text-gray-200">Redes sociais</span>
+                        </label>
+                        <label class="flex items-center p-3 rounded-xl cursor-pointer transition-colors bg-white/40 hover:bg-white/70 dark:bg-zinc-800/40 dark:hover:bg-zinc-800/80 border border-white/50 dark:border-zinc-700/50 shadow-sm">
+                            <input type="checkbox" name="usos" value="Site" class="w-4 h-4 text-blue-600 rounded">
+                            <span class="ml-3 text-sm text-gray-700 dark:text-gray-200">Site</span>
+                        </label>
+                        <label class="flex items-center p-3 rounded-xl cursor-pointer transition-colors bg-white/40 hover:bg-white/70 dark:bg-zinc-800/40 dark:hover:bg-zinc-800/80 border border-white/50 dark:border-zinc-700/50 shadow-sm">
+                            <input type="checkbox" name="usos" value="Uniforme" class="w-4 h-4 text-blue-600 rounded">
+                            <span class="ml-3 text-sm text-gray-700 dark:text-gray-200">Uniforme</span>
+                        </label>
+                        <label class="flex items-center p-3 rounded-xl cursor-pointer transition-colors bg-white/40 hover:bg-white/70 dark:bg-zinc-800/40 dark:hover:bg-zinc-800/80 border border-white/50 dark:border-zinc-700/50 shadow-sm">
+                            <input type="checkbox" name="usos" value="Embalagem" class="w-4 h-4 text-blue-600 rounded">
+                            <span class="ml-3 text-sm text-gray-700 dark:text-gray-200">Embalagem</span>
+                        </label>
+                        <label class="flex items-center p-3 rounded-xl cursor-pointer transition-colors bg-white/40 hover:bg-white/70 dark:bg-zinc-800/40 dark:hover:bg-zinc-800/80 border border-white/50 dark:border-zinc-700/50 shadow-sm">
+                            <input type="checkbox" name="usos" value="Adesivo" class="w-4 h-4 text-blue-600 rounded">
+                            <span class="ml-3 text-sm text-gray-700 dark:text-gray-200">Adesivo</span>
+                        </label>
+                        <label class="flex items-center p-3 rounded-xl cursor-pointer transition-colors bg-white/40 hover:bg-white/70 dark:bg-zinc-800/40 dark:hover:bg-zinc-800/80 border border-white/50 dark:border-zinc-700/50 shadow-sm">
+                            <input type="checkbox" name="usos" value="Outros" class="w-4 h-4 text-blue-600 rounded">
+                            <span class="ml-3 text-sm text-gray-700 dark:text-gray-200">Outros</span>
+                        </label>
                     </div>
                 </div>
 
@@ -293,9 +476,28 @@
                     </div>
                 </div>
 
+                <div class="flex gap-3 pt-2">
+                    <button type="button" onclick="prevStep()" class="px-6 py-3.5 rounded-xl font-semibold transition-all border border-gray-300 dark:border-zinc-600 text-gray-700 dark:text-gray-200 bg-white/60 dark:bg-zinc-800/60 hover:bg-white dark:hover:bg-zinc-800"><i class="fa-solid fa-arrow-left mr-2"></i>Voltar</button>
+                    <button type="button" onclick="nextStep()" class="flex-1 bg-blue-600 hover:bg-blue-700 text-white px-8 py-3.5 rounded-xl font-semibold transition-all shadow-lg">Continuar <i class="fa-solid fa-arrow-right ml-2"></i></button>
+                </div>
+                </div>
+                <div class="form-step hidden" data-step="5">
+                <div>
+                    <p class="text-sm text-gray-500 dark:text-gray-400 mb-4">Confira as suas respostas antes de enviar. Se quiser mudar algo, toque em <strong class="text-gray-700 dark:text-gray-200">Editar</strong> na etapa correspondente.</p>
+                    <div id="review-container" class="space-y-5"></div>
+                </div>
+
+                <div class="bg-blue-50 dark:bg-blue-900/20 p-5 rounded-2xl border border-blue-100 dark:border-blue-900/50">
+                    <p class="text-sm font-bold text-blue-700 dark:text-blue-300 mb-2"><i class="fa-solid fa-circle-info mr-2"></i>Próximos passos</p>
+                    <p class="text-sm text-gray-600 dark:text-gray-300">A equipe vai entrar em contato com você no whatsapp para confirmar o briefing e enviar informações sobre os próximos passos.</p>
+                </div>
+
+                <button type="button" onclick="prevStep()" class="w-full px-6 py-3.5 rounded-xl font-semibold transition-all border border-gray-300 dark:border-zinc-600 text-gray-700 dark:text-gray-200 bg-white/60 dark:bg-zinc-800/60 hover:bg-white dark:hover:bg-zinc-800"><i class="fa-solid fa-arrow-left mr-2"></i>Voltar</button>
+
                 <button type="submit" id="btn-submit" class="w-full flex items-center justify-center space-x-2 bg-blue-600 hover:bg-blue-700 text-white py-4 rounded-xl font-semibold transition-all shadow-lg hover:shadow-blue-200 active:scale-[0.99]">
                     <i class="fa-solid fa-paper-plane mr-2"></i> Enviar Briefing
                 </button>
+                </div>
             </form>
         </div>
 
@@ -2294,7 +2496,7 @@ SOFTWARE. */
                 const displayNome = resp.nomeCliente || resp.nome || 'Sem nome';
                 const displayMarca = resp.nomeMarca || resp.empresa || 'Sem marca/empresa';
                 const displayEmail = resp.email || 'Sem e-mail';
-                const displayTelefone = resp.contato || 'Sem telefone';
+                const displayTelefone = resp.whatsapp || resp.contato || 'Sem telefone';
                 const priorityBorder = isAlta ? 'border-red-600 dark:border-red-600 ring-1 ring-red-500/20' : 'border-white/50 dark:border-zinc-700/50';
                 const cardClass = isSelected ? 'ring-2 ring-blue-500 !bg-blue-50/60 dark:!bg-blue-900/40 shadow-xl z-10 scale-[1.02]' : `hover:shadow-[0_8px_30px_rgb(0,0,0,0.06)] hover:-translate-y-1 ${priorityBorder}`;
                 const accentBar = isAlta ? '<div class="absolute left-0 top-0 bottom-0 w-1 bg-red-600 rounded-l-2xl z-10 shadow-[2px_0_10px_rgba(220,38,38,0.3)]"></div>' : '';
@@ -2424,7 +2626,7 @@ SOFTWARE. */
 
             const displayNome = resp.nomeCliente || resp.nome || '';
             const displayEmail = resp.email || '';
-            const displayTelefone = resp.contato || '';
+            const displayTelefone = resp.whatsapp || resp.contato || '';
             const displayMarca = resp.nomeMarca || resp.empresa || '';
             const displayNicho = resp.nicho || resp.tipo || '';
             const displayObjetos = resp.objetos?.length > 0 ? resp.objetos.join(', ') : '';
@@ -2433,6 +2635,18 @@ SOFTWARE. */
                 ? `<div><p class="text-xs text-gray-400 font-bold uppercase mb-2">Imagens Anexadas (${resp.imagens.length})</p><div class="admin-image-grid">${resp.imagens.map(img => `<div class="admin-image-item" onclick="window.viewImage(event, '${img.base64}')"><img src="${img.base64}" alt="Anexo"></div>`).join('')}</div></div>` 
                 : '';
 
+            const escTxtAdmin = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+            const novosDetalhes = [
+                ['Descrição do negócio', resp.descricaoNegocio],
+                ['Público-alvo', resp.publicoAlvo],
+                ['Valores / Personalidade', resp.valoresMarca],
+                ['Slogan', resp.slogan],
+                ['Site / Redes sociais', resp.siteRedes],
+                ['Tom / Estilo', resp.tomEstilo],
+                ['O que evitar', resp.evitar],
+                ['Onde vai usar', resp.usos?.length ? resp.usos.join(', ') : '']
+            ].filter(([, v]) => v);
+            const detalhesHtml = novosDetalhes.length ? `<div><p class="text-xs text-gray-400 font-bold uppercase mb-2">Detalhes do briefing</p><div class="space-y-2">${novosDetalhes.map(([k, v]) => `<div><p class="text-xs text-gray-400 font-bold uppercase">${k}</p><p class="bg-gray-100 dark:bg-zinc-800 p-3 rounded-xl whitespace-pre-wrap">${escTxtAdmin(v)}</p></div>`).join('')}</div></div>` : '';
             if (isEditMode) {
                 document.getElementById('modal-content').innerHTML = `
                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -2443,6 +2657,16 @@ SOFTWARE. */
                         <div><label class="text-xs font-bold text-gray-500 uppercase">Nicho</label><input type="text" id="edit-nicho" value="${displayNicho}" class="w-full border p-3 rounded-xl mt-1 dark:bg-zinc-800 dark:border-zinc-700 dark:text-white outline-none"></div>
                         <div><label class="text-xs font-bold text-gray-500 uppercase">Cores</label><input type="text" id="edit-cores" value="${resp.cores || ''}" class="w-full border p-3 rounded-xl mt-1 dark:bg-zinc-800 dark:border-zinc-700 dark:text-white outline-none"></div>
                         <div class="sm:col-span-2"><label class="text-xs font-bold text-gray-500 uppercase">Elementos Visuais</label><input type="text" id="edit-objetos" value="${displayObjetos}" class="w-full border p-3 rounded-xl mt-1 dark:bg-zinc-800 dark:border-zinc-700 dark:text-white outline-none"></div>
+                        <div class="sm:col-span-2"><label class="text-xs font-bold text-gray-500 uppercase">Descrição do negócio</label><textarea id="edit-descricao" rows="2" class="w-full border p-3 rounded-xl mt-1 dark:bg-zinc-800 dark:border-zinc-700 dark:text-white outline-none">${resp.descricaoNegocio || ''}</textarea></div>
+                        <div><label class="text-xs font-bold text-gray-500 uppercase">Público-alvo</label><input type="text" id="edit-publico" value="${resp.publicoAlvo || ''}" class="w-full border p-3 rounded-xl mt-1 dark:bg-zinc-800 dark:border-zinc-700 dark:text-white outline-none"></div>
+                        <div><label class="text-xs font-bold text-gray-500 uppercase">Valores / Personalidade</label><input type="text" id="edit-valores" value="${resp.valoresMarca || ''}" class="w-full border p-3 rounded-xl mt-1 dark:bg-zinc-800 dark:border-zinc-700 dark:text-white outline-none"></div>
+                        <div><label class="text-xs font-bold text-gray-500 uppercase">Slogan</label><input type="text" id="edit-slogan" value="${resp.slogan || ''}" class="w-full border p-3 rounded-xl mt-1 dark:bg-zinc-800 dark:border-zinc-700 dark:text-white outline-none"></div>
+                        <div><label class="text-xs font-bold text-gray-500 uppercase">Site / Redes sociais</label><input type="text" id="edit-siteredes" value="${resp.siteRedes || ''}" class="w-full border p-3 rounded-xl mt-1 dark:bg-zinc-800 dark:border-zinc-700 dark:text-white outline-none"></div>
+                        <div><label class="text-xs font-bold text-gray-500 uppercase">Tom / Estilo</label><input type="text" id="edit-tom" value="${resp.tomEstilo || ''}" class="w-full border p-3 rounded-xl mt-1 dark:bg-zinc-800 dark:border-zinc-700 dark:text-white outline-none"></div>
+                        <div class="sm:col-span-2"><label class="text-xs font-bold text-gray-500 uppercase">O que evitar</label><textarea id="edit-evitar" rows="2" class="w-full border p-3 rounded-xl mt-1 dark:bg-zinc-800 dark:border-zinc-700 dark:text-white outline-none">${resp.evitar || ''}</textarea></div>
+                        <div class="sm:col-span-2"><label class="text-xs font-bold text-gray-500 uppercase">Onde vai usar (separado por vírgula)</label><input type="text" id="edit-usos" value="${resp.usos?.join(', ') || ''}" class="w-full border p-3 rounded-xl mt-1 dark:bg-zinc-800 dark:border-zinc-700 dark:text-white outline-none"></div>
+                        <div><label class="text-xs font-bold text-gray-500 uppercase">WhatsApp</label><input type="text" id="edit-whatsapp" value="${resp.whatsapp || ''}" class="w-full border p-3 rounded-xl mt-1 dark:bg-zinc-800 dark:border-zinc-700 dark:text-white outline-none"></div>
+
                         <div class="sm:col-span-2"><label class="text-xs font-bold text-gray-500 uppercase">OBS</label><textarea id="edit-obs" rows="3" class="w-full border p-3 rounded-xl mt-1 dark:bg-zinc-800 dark:border-zinc-700 dark:text-white outline-none">${resp.obs || ''}</textarea></div>
                         <div><label class="text-xs font-bold text-gray-500 uppercase">Valor</label><input type="number" step="0.01" id="edit-valor" value="${resp.valor || 0}" class="w-full border p-3 rounded-xl mt-1 dark:bg-zinc-800 dark:border-zinc-700 dark:text-white outline-none font-bold text-green-600"></div>
                         <div><label class="text-xs font-bold text-gray-500 uppercase">Status</label><select id="edit-status" class="w-full border p-3 rounded-xl mt-1 dark:bg-zinc-800 dark:border-zinc-700 dark:text-white outline-none"><option value="pendente" ${resp.status==='pendente'?'selected':''}>Pendente</option><option value="realizando" ${resp.status==='realizando'?'selected':''}>Realizando</option><option value="entregue" ${resp.status==='entregue'?'selected':''}>Entregue</option></select></div>
@@ -2462,9 +2686,10 @@ SOFTWARE. */
                             <div class="mt-2 space-y-1"><p class="text-gray-600 dark:text-gray-300"><i class="fa-solid fa-envelope w-5 opacity-70"></i>${displayEmail || 'Sem e-mail'}</p><p class="text-gray-600 dark:text-gray-300"><i class="fa-brands fa-whatsapp w-5 opacity-70"></i>${displayTelefone || 'Sem número'}</p></div>
                         </div>
                         <div class="grid grid-cols-2 gap-4"><div><p class="text-xs text-gray-400 font-bold uppercase">Empresa/Marca</p><p class="font-semibold">${displayMarca || 'Não informado'}</p></div><div><p class="text-xs text-gray-400 font-bold uppercase">Nicho</p><p class="font-semibold">${displayNicho || 'Não informado'}</p></div></div>
-                        <div><p class="text-xs text-gray-400 font-bold uppercase mb-2">Cores</p>${resp.cores ? `<p class="bg-gray-100 dark:bg-zinc-800 p-3 rounded-xl">${resp.cores}</p>` : '<p class="text-gray-500 italic">Não informado</p>'}</div>
+                        <div><p class="text-xs text-gray-400 font-bold uppercase mb-2">Cores</p>${resp.cores ? `<p class="bg-gray-100 dark:bg-zinc-800 p-3 rounded-xl">${resp.cores}</p>` : (resp.coresNaoSei ? '<p class="text-gray-500 italic">Deixou a escolha com o designer</p>' : '<p class="text-gray-500 italic">Não informado</p>')}</div>
                         <div><p class="text-xs text-gray-400 font-bold uppercase mb-2">OBS</p>${resp.obs ? `<p class="bg-yellow-50 dark:bg-yellow-900/20 p-3 rounded-xl whitespace-pre-wrap">${resp.obs}</p>` : '<p class="text-gray-500 italic">Sem observações</p>'}</div>
                         <div><p class="text-xs text-gray-400 font-bold uppercase mb-2">Elementos Visuais</p>${resp.objetos?.length > 0 ? `<div class="flex flex-wrap gap-2">${resp.objetos.map(obj => `<span class="bg-white dark:bg-zinc-800 border px-3 py-1 rounded-full text-sm">${obj}</span>`).join('')}</div>` : '<p class="text-gray-500 italic">Não selecionado</p>'}</div>
+                        ${detalhesHtml}
                         ${displayImagens}
                         ${resp.prioridade || resp.status || resp.valor ? `<div class="grid grid-cols-2 sm:grid-cols-4 gap-4 p-4 bg-gray-50 dark:bg-zinc-800 rounded-xl border">${resp.prioridade ? `<div><p class="text-[10px] text-gray-500 font-bold uppercase">Prioridade</p><p class="font-semibold capitalize">${resp.prioridade}</p></div>` : ''}${resp.status ? `<div><p class="text-[10px] text-gray-500 font-bold uppercase">Status</p><p class="font-semibold capitalize">${resp.status}</p></div>` : ''}${resp.valor ? `<div><p class="text-[10px] text-gray-500 font-bold uppercase">Valor</p><p class="font-bold text-green-600">${formatMoney(resp.valor)}</p></div>` : ''}</div>` : ''}
                         <div class="pt-4 border-t"><p class="text-xs text-gray-400">Data: ${dataFormatada}</p></div>
@@ -2485,6 +2710,15 @@ SOFTWARE. */
                 contato: document.getElementById('edit-telefone').value.trim(),
                 nicho: document.getElementById('edit-nicho').value.trim(),
                 cores: document.getElementById('edit-cores').value.trim(),
+                whatsapp: document.getElementById('edit-whatsapp')?.value.trim() || '',
+                descricaoNegocio: document.getElementById('edit-descricao')?.value.trim() || '',
+                publicoAlvo: document.getElementById('edit-publico')?.value.trim() || '',
+                valoresMarca: document.getElementById('edit-valores')?.value.trim() || '',
+                slogan: document.getElementById('edit-slogan')?.value.trim() || '',
+                siteRedes: document.getElementById('edit-siteredes')?.value.trim() || '',
+                tomEstilo: document.getElementById('edit-tom')?.value.trim() || '',
+                evitar: document.getElementById('edit-evitar')?.value.trim() || '',
+                usos: (document.getElementById('edit-usos')?.value || '').split(',').map(s => s.trim()).filter(s => s),
                 obs: document.getElementById('edit-obs').value.trim(),
                 objetos: objetosRaw ? objetosRaw.split(',').map(s => s.trim()).filter(s => s) : [],
                 valor: parseFloat(document.getElementById('edit-valor').value) || 0,
@@ -2661,8 +2895,158 @@ SOFTWARE. */
             document.getElementById('outro-texto').classList.add('hidden');
             document.getElementById('success-msg').classList.add('hidden');
             document.getElementById('form-container').classList.remove('hidden');
+            const _coresReset = document.getElementById('cores'); if (_coresReset) { _coresReset.disabled = false; _coresReset.required = true; }
+            if (typeof window.goToStep === 'function') window.goToStep(1);
             window.scrollTo({ top: 0, behavior: 'smooth' });
         };
+
+        // ============ BRIEFING EM ETAPAS (otimização — só acrescenta; não altera o envio) ============
+        let currentStep = 1;
+        const TOTAL_STEPS = 5;
+
+        function updateStepProgress() {
+            document.querySelectorAll('.step-item').forEach((item) => {
+                const n = +item.dataset.stepItem;
+                const circle = item.querySelector('.step-circle');
+                if (!circle) return;
+                if (n < currentStep) { circle.className = 'step-circle w-9 h-9 rounded-full flex items-center justify-center text-sm font-bold transition-all bg-blue-600 text-white shadow'; circle.innerHTML = '<i class="fa-solid fa-check text-xs"></i>'; }
+                else if (n === currentStep) { circle.className = 'step-circle w-9 h-9 rounded-full flex items-center justify-center text-sm font-bold transition-all bg-blue-600 text-white shadow ring-4 ring-blue-200 dark:ring-blue-900'; circle.textContent = n; }
+                else { circle.className = 'step-circle w-9 h-9 rounded-full flex items-center justify-center text-sm font-bold transition-all bg-gray-200 dark:bg-zinc-700 text-gray-500 dark:text-gray-400'; circle.textContent = n; }
+            });
+        }
+
+        function validateStep(n) {
+            const stepEl = document.querySelector(`.form-step[data-step="${n}"]`);
+            if (!stepEl) return true;
+            const fields = stepEl.querySelectorAll('input[required], select[required], textarea[required]');
+            for (const f of fields) { if (!f.checkValidity()) { f.reportValidity(); f.focus(); return false; } }
+            return true;
+        }
+
+        window.goToStep = (n) => {
+            currentStep = Math.min(Math.max(n, 1), TOTAL_STEPS);
+            document.querySelectorAll('.form-step').forEach((el) => el.classList.toggle('hidden', +el.dataset.step !== currentStep));
+            updateStepProgress();
+            if (currentStep === TOTAL_STEPS) buildReview();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        };
+        window.nextStep = () => { if (!validateStep(currentStep)) return; window.goToStep(currentStep + 1); };
+        window.prevStep = () => window.goToStep(currentStep - 1);
+
+        const escTxt = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+
+        function reviewRows(pairs) {
+            return pairs.map(([label, value]) => `<div class="flex justify-between gap-4 py-2 border-b border-gray-100 dark:border-zinc-800 last:border-0"><span class="text-sm text-gray-500 dark:text-gray-400 shrink-0">${label}</span><span class="text-sm font-medium text-gray-800 dark:text-white text-right whitespace-pre-wrap break-words">${value ? escTxt(value) : '<span class="text-gray-400 font-normal">Não informado</span>'}</span></div>`).join('');
+        }
+
+        function reviewSection(n, title, pairs) {
+            return `<div class="glass-card rounded-2xl p-5 border border-white/50 dark:border-zinc-700/50">
+                <div class="flex justify-between items-center mb-2">
+                    <h3 class="font-bold text-gray-800 dark:text-white">${n}. ${title}</h3>
+                    <button type="button" onclick="goToStep(${n})" class="text-sm font-semibold text-blue-600 dark:text-blue-400 hover:underline"><i class="fa-solid fa-pen mr-1"></i>Editar</button>
+                </div>
+                ${reviewRows(pairs)}
+            </div>`;
+        }
+
+        function buildReview() {
+            const val = (id) => { const el = document.getElementById(id); return el ? el.value.trim() : ''; };
+            const coresNaoSei = document.getElementById('cores-nao-sei')?.checked;
+            const objetos = Array.from(document.querySelectorAll('input[name="objetos"]:checked')).map(el => el.value);
+            if (document.getElementById('check-outro')?.checked && val('outro-texto')) objetos.push(`Personalizado: ${val('outro-texto')}`);
+            const usos = Array.from(document.querySelectorAll('input[name="usos"]:checked')).map(el => el.value);
+            const box = document.getElementById('review-container');
+            if (!box) return;
+            box.innerHTML =
+                reviewSection(1, 'Contato', [['Seu nome', val('nomeCliente')], ['Nome da marca', val('nomeMarca')], ['E-mail para receber os arquivos', val('email')], ['WhatsApp', val('whatsapp')]]) +
+                reviewSection(2, 'A marca', [['Segmento / Área de atuação', val('nicho')], ['Descrição do negócio', val('descricaoNegocio')], ['Público-alvo', val('publicoAlvo')], ['Valores e personalidade', val('valoresMarca')], ['Slogan', val('slogan')], ['Site e redes sociais', val('siteRedes')]]) +
+                reviewSection(3, 'Estilo visual', [['Cores de preferência', coresNaoSei ? 'Deixou a escolha com o designer' : val('cores')], ['Elementos visuais', objetos.join(', ')], ['Tom e estilo', val('tomEstilo')], ['O que não quer no logo', val('evitar')]]) +
+                reviewSection(4, 'O projeto', [['Onde o logo vai ser usado', usos.join(', ')], ['Imagens de referência', selectedImages.length ? `${selectedImages.length} de ${MAX_IMAGES} imagem(ns)` : '']]);
+        }
+
+        // Máscara do WhatsApp (11) 99999-9999
+        const whatsappInput = document.getElementById('whatsapp');
+        if (whatsappInput) whatsappInput.addEventListener('input', (e) => {
+            let d = e.target.value.replace(/\D/g, '').slice(0, 11);
+            if (d.length > 10) e.target.value = `(${d.slice(0, 2)}) ${d.slice(2, 7)}-${d.slice(7)}`;
+            else if (d.length > 6) e.target.value = `(${d.slice(0, 2)}) ${d.slice(2, 6)}-${d.slice(6)}`;
+            else if (d.length > 2) e.target.value = `(${d.slice(0, 2)}) ${d.slice(2)}`;
+            else if (d.length > 0) e.target.value = `(${d}`;
+        });
+
+        // "Ainda não sei" nas cores: desobriga o campo de texto
+        const coresNaoSeiInput = document.getElementById('cores-nao-sei');
+        const coresInput = document.getElementById('cores');
+        if (coresNaoSeiInput && coresInput) coresNaoSeiInput.addEventListener('change', () => {
+            const checked = coresNaoSeiInput.checked;
+            coresInput.disabled = checked;
+            coresInput.required = !checked;
+            if (checked) coresInput.value = '';
+        });
+
+        // ---- Opções de tocar (paleta, chips e botões): escrevem nos mesmos campos do envio ----
+        const _alternarSegmento = (input, valor) => {
+            const partes = input.value.split(',').map(s => s.trim()).filter(Boolean);
+            const i = partes.indexOf(valor);
+            if (i >= 0) partes.splice(i, 1); else partes.push(valor);
+            input.value = partes.join(', ');
+        };
+        const _sincronizarChips = (containerId, input) => {
+            const partes = input.value.split(',').map(s => s.trim()).filter(Boolean);
+            document.querySelectorAll(`#${containerId} [data-valor]`).forEach(b => b.setAttribute('aria-pressed', partes.includes(b.dataset.valor) ? 'true' : 'false'));
+        };
+
+        // Paleta de combinações de cores -> campo #cores (chave "cores" no envio)
+        const _coresInput = document.getElementById('cores');
+        const _coresNaoSei = document.getElementById('cores-nao-sei');
+        document.querySelectorAll('.cor-combo').forEach((btn) => {
+            btn.addEventListener('click', () => {
+                const label = btn.dataset.cor;
+                const jaSelecionado = btn.getAttribute('aria-pressed') === 'true';
+                document.querySelectorAll('.cor-combo').forEach(b => b.setAttribute('aria-pressed', 'false'));
+                if (jaSelecionado) { _coresInput.value = ''; return; }
+                if (_coresNaoSei) { _coresNaoSei.checked = false; _coresInput.disabled = false; _coresInput.required = true; }
+                _coresInput.value = label;
+                btn.setAttribute('aria-pressed', 'true');
+            });
+        });
+        if (_coresInput) _coresInput.addEventListener('input', () => document.querySelectorAll('.cor-combo').forEach(b => b.setAttribute('aria-pressed', 'false')));
+        if (_coresNaoSei) _coresNaoSei.addEventListener('change', () => { if (_coresNaoSei.checked) document.querySelectorAll('.cor-combo').forEach(b => b.setAttribute('aria-pressed', 'false')); });
+
+        // Botões de tom/estilo -> select #tomEstilo (mantido oculto; mesmo valor no envio)
+        const _tomSelect = document.getElementById('tomEstilo');
+        document.querySelectorAll('.tom-opcao').forEach((btn) => {
+            btn.addEventListener('click', () => {
+                const jaSelecionado = btn.getAttribute('aria-pressed') === 'true';
+                document.querySelectorAll('.tom-opcao').forEach(b => b.setAttribute('aria-pressed', 'false'));
+                _tomSelect.value = jaSelecionado ? '' : btn.dataset.tom;
+                if (!jaSelecionado) btn.setAttribute('aria-pressed', 'true');
+            });
+        });
+
+        // Chips de valores/personalidade -> campo #valoresMarca (texto separado por vírgula)
+        const _valoresInput = document.getElementById('valoresMarca');
+        if (_valoresInput) {
+            document.querySelectorAll('#chips-valores [data-valor]').forEach((btn) => btn.addEventListener('click', () => { _alternarSegmento(_valoresInput, btn.dataset.valor); _sincronizarChips('chips-valores', _valoresInput); }));
+            _valoresInput.addEventListener('input', () => _sincronizarChips('chips-valores', _valoresInput));
+        }
+
+        // Chips de público-alvo -> campo #publicoAlvo (texto separado por vírgula) + campo "Outro"
+        const _publicoInput = document.getElementById('publicoAlvo');
+        const _publicoOutro = document.getElementById('publicoOutro');
+        let _publicoOutroAnterior = '';
+        if (_publicoInput) {
+            document.querySelectorAll('#chips-publico [data-valor]').forEach((btn) => btn.addEventListener('click', () => { _alternarSegmento(_publicoInput, btn.dataset.valor); _sincronizarChips('chips-publico', _publicoInput); }));
+            _publicoInput.addEventListener('input', () => _sincronizarChips('chips-publico', _publicoInput));
+            if (_publicoOutro) _publicoOutro.addEventListener('input', () => {
+                const partes = _publicoInput.value.split(',').map(s => s.trim()).filter(Boolean);
+                if (_publicoOutroAnterior) { const i = partes.indexOf(_publicoOutroAnterior); if (i >= 0) partes.splice(i, 1); }
+                const novo = _publicoOutro.value.trim();
+                if (novo) partes.push(novo);
+                _publicoOutroAnterior = novo;
+                _publicoInput.value = partes.join(', ');
+            });
+        }
 
         document.getElementById('briefing-form').addEventListener('submit', async (e) => {
             e.preventDefault();
@@ -2693,6 +3077,19 @@ SOFTWARE. */
                     prioridade: 'alta',
                     valor: 99.90
                 };
+                // Campos novos (opcionais) — só entram no objeto quando preenchidos
+                const _opt = (id) => { const el = document.getElementById(id); return el ? el.value.trim() : ''; };
+                if (_opt('whatsapp')) payload.whatsapp = _opt('whatsapp');
+                if (_opt('descricaoNegocio')) payload.descricaoNegocio = _opt('descricaoNegocio');
+                if (_opt('publicoAlvo')) payload.publicoAlvo = _opt('publicoAlvo');
+                if (_opt('valoresMarca')) payload.valoresMarca = _opt('valoresMarca');
+                if (_opt('slogan')) payload.slogan = _opt('slogan');
+                if (_opt('siteRedes')) payload.siteRedes = _opt('siteRedes');
+                if (_opt('tomEstilo')) payload.tomEstilo = _opt('tomEstilo');
+                if (_opt('evitar')) payload.evitar = _opt('evitar');
+                const _usos = Array.from(document.querySelectorAll('input[name="usos"]:checked')).map(el => el.value);
+                if (_usos.length) payload.usos = _usos;
+                if (document.getElementById('cores-nao-sei')?.checked) payload.coresNaoSei = true;
                 await addDoc(collection(db, 'respostas'), payload);
                 document.getElementById('form-container').classList.add('hidden');
                 document.getElementById('success-msg').classList.remove('hidden');
